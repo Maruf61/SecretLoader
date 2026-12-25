@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.4
+
+- Fix `NoClassDefFoundError: com/fasterxml/jackson/databind/ObjectMapper` on 2026.3 IDEs (seen on
+  Rider 2026.3.2), which broke secret loading and the dry-run panel. The plugin used the Jackson
+  copy that ships inside the IDE; 2026.3 no longer exposes it to plugins. Jackson is now bundled
+  with the plugin, so it no longer depends on what the IDE happens to ship.
+
 ## 1.0.3
 
 - Fix the dry-run panel's "Shadows local?" column showing blank for run configs (notably
